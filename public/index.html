@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f0f0f"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Local Tube</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="icon-sprite"
+      aria-hidden="true"
+    >
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+      </symbol>
+      <symbol id="i-subs" viewBox="0 0 24 24">
+        <path
+          d="M20 8H4V6h16v2zm-2-6H6v2h12V2zm4 10v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2zm-6 4-6-3.27v6.53L16 16z"
+        />
+      </symbol>
+      <symbol id="i-add" viewBox="0 0 24 24">
+        <path
+          d="M13 7h-2v4H7v2h4v4h2v-4h4v-2h-4V7zm-1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+        />
+      </symbol>
+      <symbol id="i-dl" viewBox="0 0 24 24">
+        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <path
+          d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"
+        />
+      </symbol>
+      <symbol id="i-auto" viewBox="0 0 24 24">
+        <path
+          d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.87 5.87 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path
+          d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+        />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path
+          d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+        />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path
+          d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"
+        />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 6h13v2H3zm0 6h9v2H3zm12-2l6 3.5-6 3.5z" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path
+          d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+        />
+      </symbol>
+    </svg>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <button
+            id="menuToggle"
+            class="icon-button"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-menu" />
+            </svg></button
+          ><a class="brand-lockup" href="#" aria-label="Local Tube home"
+            ><span class="brand-mark">▶</span><span>Local Tube</span></a
+          >
+        </div>
+        <div id="headerSearch" class="header-search" role="search">
+          <input
+            id="libFilter"
+            type="search"
+            placeholder="Search your library"
+            aria-label="Search your library"
+          /><button id="clearFilter" type="button" aria-label="Clear search">
+            <svg class="ic" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="topbar-actions">
+          <button
+            id="refreshLib"
+            class="icon-button"
+            type="button"
+            aria-label="Refresh recommendations"
+            title="Refresh recommendations"
+          >
+            <svg class="ic" aria-hidden="true"><use href="#i-refresh" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <button
+      id="drawerBackdrop"
+      class="drawer-backdrop"
+      type="button"
+      aria-label="Close menu"
+    ></button>
+    <aside id="drawer" class="drawer" aria-label="Main menu" aria-hidden="true">
+      <div class="drawer-head">
+        <button
+          id="drawerClose"
+          class="icon-button"
+          type="button"
+          aria-label="Close menu"
+        >
+          <svg class="ic" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <button class="drawer-link on" data-t="library" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-home" /></svg></span
+        >Home
+      </button>
+      <hr />
+      <button class="drawer-link" data-t="search" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true">
+            <use href="#i-search" /></svg></span
+        >Search videos
+      </button>
+      <button class="drawer-link" data-t="channels" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-subs" /></svg></span
+        >Channels
+      </button>
+      <button class="drawer-link" data-t="playlists" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-list" /></svg></span
+        >Playlists
+      </button>
+      <button class="drawer-link" data-t="auto" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-auto" /></svg></span
+        >Auto-download
+      </button>
+      <button class="drawer-link" data-t="queue" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-dl" /></svg></span
+        >Download queue
+      </button>
+      <button class="drawer-link" data-t="settings" type="button">
+        <span class="drawer-icon"
+          ><svg class="ic" aria-hidden="true"><use href="#i-gear" /></svg></span
+        >Storage settings
+      </button>
+      <p class="drawer-note">Local Tube keeps your library on this device.</p>
+    </aside>
+    <nav id="bottomNav" class="bottom-nav" aria-label="Primary">
+      <button class="bn on" data-t="library" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-home" /></svg>Home
+      </button>
+      <button class="bn" data-t="channels" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-subs" /></svg>Channels
+      </button>
+      <button class="bn" data-t="playlists" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-list" /></svg>Playlists
+      </button>
+      <button class="bn" data-t="search" data-also="auto" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-add" /></svg>Add
+      </button>
+      <button class="bn" data-t="queue" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-dl" /></svg>Queue<span
+          id="qBadge"
+          class="badge hide"
+        ></span>
+      </button>
+      <button class="bn" data-t="settings" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-gear" /></svg>Settings
+      </button>
+    </nav>
+    <div id="toast" class="toast" role="status"></div>
+    <main>
+      <section id="search" class="tab hide">
+        <button id="searchBackToPlayer" class="back hide" type="button">
+          ← Back to video
+        </button>
+        <div class="seg">
+          <button data-t="search" type="button">Pick videos</button
+          ><button data-t="auto" type="button">Auto-download</button>
+        </div>
+        <form id="searchForm">
+          <div class="big-search">
+            <input
+              id="topic"
+              type="search"
+              placeholder="Search a topic or paste a YouTube link"
+              enterkeyhint="search"
+              autocomplete="off"
+            /><button id="go" class="p" type="submit">Search</button>
+          </div>
+          <div class="opts">
+            <label
+              >Quality
+              <select id="quality">
+                <option value="best">Best</option>
+                <option value="1080">1080p</option>
+                <option value="720" selected>720p</option>
+                <option value="480">480p</option>
+                <option value="audio">Audio only</option>
+              </select></label
+            >
+            <label
+              >Results
+              <select id="limit">
+                <option>10</option>
+                <option>20</option>
+                <option>50</option>
+                <option>100</option>
+                <option>250</option>
+              </select></label
+            >
+          </div>
+          <details class="channels-box">
+            <summary>Only from specific channels</summary>
+            <textarea
+              id="channels"
+              placeholder="@mkbhd&#10;https://www.youtube.com/@veritasium"
+            ></textarea>
+            <p class="mut">
+              One per line: @handle, URL or channel ID. With a topic, only those
+              channels are searched.
+            </p>
+          </details>
+          <p id="streamHint" class="mut"></p>
+          <p id="serr" class="err"></p>
+        </form>
+        <div id="res" class="hide"><div id="grid" class="res-grid"></div></div>
+        <div id="actionbar" class="actionbar hide">
+          <span id="selCount"></span
+          ><button id="all" type="button">Select all</button
+          ><button id="dl" class="p" type="button">Download</button>
+        </div>
+      </section>
+
+      <section id="auto" class="tab hide">
+        <div class="seg">
+          <button data-t="search" type="button">Pick videos</button
+          ><button data-t="auto" type="button">Auto-download</button>
+        </div>
+        <div class="card auto-form">
+          <h2>Auto-download</h2>
+          <p class="mut">
+            Tell it what you like. It finds every matching video, downloads them
+            all with title, description and channel info, and keeps checking for
+            new ones. No manual picking.
+          </p>
+          <label class="lbl" for="autoTopics"
+            >Topics / interests (one per line)</label
+          >
+          <textarea
+            id="autoTopics"
+            placeholder="woodworking&#10;lofi study music&#10;retro game reviews"
+          ></textarea>
+          <details class="channels-box auto-channels-box">
+            <summary>Only from specific channels (optional)</summary>
+            <textarea
+              id="autoChannels"
+              placeholder="@mkbhd&#10;https://www.youtube.com/@veritasium"
+            ></textarea>
+            <p class="mut">
+              With topics: searches the topic inside those channels. Without
+              topics: downloads <b>every video</b> of each channel.
+            </p>
+          </details>
+          <div class="opts">
+            <label
+              >Quality
+              <select id="autoQuality">
+                <option value="best">Best</option>
+                <option value="1080">1080p</option>
+                <option value="720" selected>720p</option>
+                <option value="480">480p</option>
+                <option value="audio">Audio only</option>
+              </select></label
+            >
+            <label
+              >Re-check
+              <select id="autoEvery">
+                <option value="6">every 6h</option>
+                <option value="1">every hour</option>
+                <option value="12">every 12h</option>
+                <option value="24">daily</option>
+                <option value="0">never (once)</option>
+              </select></label
+            >
+            <label
+              >Topic depth
+              <select id="autoDepth">
+                <option value="100">100</option>
+                <option value="300" selected>300</option>
+                <option value="1000">1000</option>
+              </select></label
+            >
+          </div>
+          <div class="opts">
+            <label
+              >Length (min)
+              <input id="autoMin" type="number" min="0" placeholder="min" /> –
+              <input id="autoMax" type="number" min="0" placeholder="max"
+            /></label>
+            <label
+              ><input id="autoShorts" type="checkbox" checked /> Skip
+              Shorts</label
+            >
+          </div>
+          <button id="autoAdd" class="p" type="button">
+            Start auto-download
+          </button>
+          <p id="autoErr" class="err"></p>
+          <p class="mut">
+            Videos you delete or remove from the queue are never re-downloaded.
+            Downloads pause automatically when free disk space drops below the
+            limit set in Settings.
+          </p>
+        </div>
+        <div id="rules"></div>
+      </section>
+
+      <section id="queue" class="tab hide">
+        <div class="card">
+          <div class="row">
+            <button id="pauseQueue" class="p" type="button">
+              Pause downloads</button
+            ><button id="retryFailed" type="button">Retry failed</button
+            ><button id="clr" type="button">Clear finished</button
+            ><button id="dedupe" type="button">Remove duplicates</button
+            ><button id="clearAll" class="danger" type="button">Clear queue</button>
+          </div>
+          <p
+            id="queueSocketStatus"
+            class="mut"
+            role="status"
+            aria-live="polite"
+          >
+            Connecting to queue updates…
+          </p>
+          <p id="queueState" class="mut" aria-live="polite"></p>
+          <div id="jobs"></div>
+        </div>
+      </section>
+      <section id="playlists" class="tab hide"></section>
+      <section id="library" class="tab">
+        <div class="library-toolbar">
+          <div>
+            <h2 id="libHeading">Recommended</h2>
+            <p id="libStatus" class="mut" aria-live="polite">
+              Loading recommendations…
+            </p>
+          </div>
+        </div>
+        <div id="lib" class="media-grid"></div>
+        <div
+          id="feedSentinel"
+          class="scroll-sentinel hide"
+          aria-live="polite"
+        ></div>
+      </section>
+      <section id="channels" class="tab hide">
+        <p id="channelListStatus" class="mut" aria-live="polite"></p>
+        <div id="chanList" class="chan-grid"></div>
+        <div
+          id="channelSentinel"
+          class="scroll-sentinel hide"
+          aria-live="polite"
+        ></div>
+        <div id="chanPage" class="hide">
+          <button id="chanBack" class="back" type="button">
+            ← All channels
+          </button>
+          <div id="chanHead" class="chan-head"></div>
+          <div class="library-toolbar">
+            <p id="chanStatus" class="mut"></p>
+            <div class="tools">
+              <select id="sortBy" aria-label="Sort videos">
+                <option value="added">Recently added</option>
+                <option value="upload">Upload date</option>
+                <option value="views">Most viewed</option>
+                <option value="title">A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div id="chanVideos" class="media-grid"></div>
+          <div
+            id="channelVideoSentinel"
+            class="scroll-sentinel hide"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section id="settings" class="tab hide">
+        <h2 class="set-title">Settings</h2>
+        <p class="mut">
+          yt-dlp version: <b id="ver">…</b> ·
+          <span id="settingsSocketStatus" role="status" aria-live="polite"
+            >Connecting to queue updates…</span
+          >
+        </p>
+
+        <div class="set-sec">
+          <h3>Storage</h3>
+          <p class="set-sub">Where your videos are saved.</p>
+          <div class="set-row set-stack">
+            <span class="set-text"
+              ><b>Download folder</b
+              ><small
+                >Use the path of your external HDD or SD card to save
+                there.</small
+              ></span
+            >
+            <input
+              id="dir"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Download folder"
+            />
+          </div>
+          <details class="folder-browser">
+            <summary>Browse folders</summary>
+            <p class="set-note">
+              <button id="up" type="button">⬆ Up</button> <span id="cur"></span>
+            </p>
+            <ul class="dirs" id="dirs"></ul>
+            <button id="use" type="button">Use this folder</button>
+          </details>
+          <p id="space" class="set-note set-note--spaced"></p>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Keep free space</b
+              ><small
+                >Downloads pause automatically when free space drops below this
+                many GB.</small
+              ></span
+            ><input
+              id="minFree"
+              type="number"
+              min="0"
+              step="0.5"
+              aria-label="GB to keep free"
+          /></label>
+        </div>
+
+        <div class="set-sec">
+          <h3>Downloads</h3>
+          <p class="set-sub">
+            How videos are downloaded and what is saved with them.
+          </p>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Parallel downloads</b
+              ><small
+                >How many videos download at the same time (1–4).</small
+              ></span
+            ><input
+              id="conc"
+              type="number"
+              min="1"
+              max="4"
+              aria-label="Parallel downloads"
+          /></label>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Resume where I stopped</b
+              ><small>Saved only in this browser. Takes effect immediately.</small></span
+            ><span class="switch"
+              ><input id="resumeEnabled" type="checkbox" /><i></i></span
+          ></label>
+          <label class="set-row"
+            ><span class="set-text"><b>Audio language</b><small>Uses a dubbed track (including auto-dubs) when the video has one, otherwise the original. New downloads only.</small></span
+            ><select id="audioLang"><option value="">Original</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="fi">Finnish</option><option value="sv">Swedish</option><option value="ru">Russian</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option></select
+          ></label>
+          <label class="set-row"
+            ><span class="set-text"><b>Captions</b><small>Saves creator or auto captions for the player. New downloads only.</small></span
+            ><select id="captionLang"><option value="">Off</option><option value="orig">Video’s own language</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="fi">Finnish</option><option value="sv">Swedish</option><option value="ru">Russian</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option></select
+          ></label>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Stream while saving</b
+              ><small
+                >Click a search result to watch it right away while it saves.
+                Quality can be lower than a normal download.</small
+              ></span
+            ><span class="switch"
+              ><input id="streamAndSaveEnabled" type="checkbox" /><i></i></span
+          ></label>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Save comments</b
+              ><small
+                >Stores comments with each video. May make downloads
+                slower.</small
+              ></span
+            ><span class="switch"
+              ><input id="fetchComments" type="checkbox" /><i></i></span
+          ></label>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Max comments per video</b
+              ><small id="commentLimitHelp"
+                >Only used when Save comments is on. Default 100, maximum
+                5000.</small
+              ></span
+            ><input
+              id="commentLimit"
+              type="number"
+              min="1"
+              max="5000"
+              step="1"
+              value="100"
+              aria-describedby="commentLimitHelp"
+          /></label>
+        </div>
+
+        <div class="set-sec">
+          <h3>Schedule</h3>
+          <p class="set-sub">Download only during a time window.</p>
+          <label class="set-row"
+            ><span class="set-text"
+              ><b>Use a download window</b
+              ><small
+                >Runs once at the next start time. At the stop time the queue
+                pauses until you resume it. Local Tube must stay running.</small
+              ></span
+            ><span class="switch"
+              ><input id="scheduleEnabled" type="checkbox" /><i></i></span
+          ></label>
+          <div class="set-row set-two">
+            <label for="scheduleStartTime"
+              >Start time<input id="scheduleStartTime" type="time" /></label
+            ><label for="scheduleStopTime"
+              >Stop time<input id="scheduleStopTime" type="time"
+            /></label>
+          </div>
+          <p id="scheduleState" class="set-note" aria-live="polite">
+            No scheduled download window.
+          </p>
+        </div>
+
+        <details class="set-sec">
+          <summary>YouTube sign-in (optional)</summary>
+          <p class="set-note">
+            Only needed if YouTube blocks downloads, for example with “Sign in
+            to confirm you’re not a bot”. Choose one method.
+          </p>
+          <div class="set-row set-stack">
+            <span class="set-text"><b>Use cookies from a browser</b></span>
+            <select
+              id="cookiesBrowser"
+              aria-label="Browser for YouTube sign-in"
+            >
+              <option value="">Don’t use browser cookies</option>
+              <option value="chrome">Google Chrome</option>
+              <option value="edge">Microsoft Edge</option>
+              <option value="firefox">Firefox</option>
+              <option value="brave">Brave</option>
+              <option value="chromium">Chromium</option>
+              <option value="opera">Opera</option>
+              <option value="vivaldi">Vivaldi</option>
+              <option value="whale">Whale</option>
+              <option value="safari">Safari</option>
+            </select>
+          </div>
+          <div class="set-row set-stack">
+            <span class="set-text"
+              ><b>Or use a cookies.txt file</b
+              ><small
+                >Path to a Netscape-format file on the device running Local
+                Tube. Never paste cookie contents here.</small
+              ></span
+            >
+            <input
+              id="cookiesFile"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="C:\Users\YourName\Downloads\youtube-cookies.txt"
+              aria-label="Path to exported YouTube cookies file"
+            />
+          </div>
+          <p id="cookiesStatus" class="set-note" aria-live="polite">
+            No YouTube cookies saved.
+          </p>
+          <p id="cookiesWarning" class="err" aria-live="polite"></p>
+          <p class="set-note">
+            Local Tube has no password, so only use sign-in cookies on a network
+            you trust.
+          </p>
+        </details>
+
+        <div class="set-save">
+          <span id="serr2" class="err" aria-live="polite"></span
+          ><button id="save" class="p" type="button">Save settings</button>
+        </div>
+      </section>
+      <dialog id="player" class="player" aria-label="Full-screen media player">
+        <div class="player-head">
+          <button
+            id="closePlayer"
+            class="player-close"
+            type="button"
+            aria-label="Close player"
+            title="Close player"
+          >
+            <svg class="ic" aria-hidden="true">
+              <use href="#i-down" />
+            </svg></button
+          ><span class="brand-mark">▶</span
+          ><span class="player-brand">Local Tube</span>
+        </div>
+        <div class="player-layout">
+          <section class="player-main">
+            <div id="playerStage" class="player-stage"></div>
+            <div class="player-meta">
+              <h2 id="playerTitle"></h2>
+              <div class="watch-row">
+                <button
+                  id="playerChannel"
+                  class="player-channel"
+                  type="button"
+                ></button>
+                <div class="player-actions">
+                  <select id="rate" aria-label="Playback speed">
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option></select
+                  ><button id="addToList" type="button">+ Playlist</button
+                  ><button id="delVideo" class="danger" type="button">
+                    <svg class="ic" aria-hidden="true">
+                      <use href="#i-trash" /></svg
+                    >Delete
+                  </button>
+                </div>
+              </div>
+              <div id="videoStats" class="video-stats"></div>
+              <div id="videoDetails"></div>
+            </div>
+          </section>
+          <aside class="player-next">
+            <section class="player-recommendations">
+              <div class="next-head">
+                <h3>Up next</h3>
+                <span id="nextCount" class="next-count"></span
+                ><label class="switch-wrap"
+                  >Autoplay
+                  <span class="switch"
+                    ><input
+                      type="checkbox"
+                      id="autoplayNext"
+                      aria-label="Autoplay next video" /><i></i></span
+                ></label>
+              </div>
+              <div id="nextItems" class="next-list"></div>
+            </section>
+          </aside>
+        </div>
+        <div id="playerPlaybackStatus" class="player-foot"></div>
+      </dialog>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/player.js"></script>
+    <script src="/app.js"></script>
+    <script src="/playlists.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "local-tube",
+  "version": "1.0.0",
+  "description": "Local video library and downloader for desktop and Termux",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}
