@@ -1,5 +1,5 @@
 {
-  "paused": false,
+  "paused": true,
   "nextId": 2488,
   "jobs": [
     {
@@ -1106,12 +1106,12 @@
       "title": "Radiohead - True Love Waits (90s band version)",
       "channel": "dnm5555",
       "quality": "480",
-      "status": "downloading",
+      "status": "error",
       "progress": 0,
       "speed": "",
       "eta": "",
-      "error": "",
-      "message": "Starting yt-dlp…",
+      "error": "YouTube requires a valid signed-in session. Check Storage, refresh/export cookies from a browser signed in to YouTube, save the cookie setting, then use Retry failed. The queue is paused: press Resume afterwards. ERROR: [youtube] z2hZ9CTLICs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies",
+      "message": "ERROR: [youtube] z2hZ9CTLICs: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-",
       "attempts": 1,
       "retryAfter": 0,
       "streamAndSave": false,
