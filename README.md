@@ -1,6 +1,6 @@
 # Local Tube
 
-> ⚠️ **AI Slop Warning:** This project is AI generated (Claude Sonnet 5.6)
+
 
 A very ahh AI-generated project that lets you download YouTube videos using the yt-dlp library to store them on your PC.
 
@@ -26,7 +26,7 @@ What makes this project special is that it searches for topics or your favorite 
 
 Install Node 18+, ffmpeg, and yt-dlp (`pip install -U yt-dlp`; on Windows use `py -m pip install -U yt-dlp`). 
 
-on beloved Windows, Local Tube runs yt-dlp via `py -m yt_dlp`, so its Scripts folder does not require to be on `PATH`
+on beloved Windows, Local Tube runs yt-dlp via `py -m yt_dlp`, so its Scripts folder does not require to be on environment variable
 
 before running the project , create a .env file and set your port and host , below is a example .env configuration
 

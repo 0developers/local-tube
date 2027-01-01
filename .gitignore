@@ -23,10 +23,19 @@ rejected.json
 .env.test.local
 .env.production.local
 PROJECT_GUIDE.md
+queue.json3
+queue.json.bak
+config.json
+rules.json
+slop.md
 
 # Build output
 dist/
 build/
 .next/
 .cache/
+
+
+
+
 
