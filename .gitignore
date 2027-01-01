@@ -22,9 +22,11 @@ rejected.json
 .env.development.local
 .env.test.local
 .env.production.local
+PROJECT_GUIDE.md
 
 # Build output
 dist/
 build/
 .next/
 .cache/
+
